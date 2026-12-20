@@ -4,7 +4,7 @@ A full-stack web application built with **PHP 8+**, **MySQL 8**, **Bootstrap 5**
 
 ---
 
-## 1. Abstract
+## 1. Project Overview (Abstract)
 
 CampusResolve digitizes the college grievance redressal lifecycle into a single role-based web portal. Students can submit complaints across ten campus categories, attach supporting images or documents, track live status changes through a timestamped audit timeline, communicate with staff, and reopen unresolved tickets. Staff manage assigned complaints with progress updates and resolution notes, while administrators oversee every grievance, assign personnel, manage accounts and categories, view five live Chart.js analytics charts, and export CSV or print-friendly reports.
 
@@ -36,6 +36,33 @@ Traditional campus complaint handling relies on paper registers, scattered email
 | Backend | PHP 8+ (strict types, PDO) |
 | Database | MySQL 8.0+ (InnoDB, `utf8mb4_unicode_ci`) |
 | Local Server | XAMPP (Apache + MySQL) on Windows |
+
+## 5. Features
+
+### Student Portal
+- Self-registration with college email, roll number, department, year of study, and password-strength validation.
+- Dashboard displaying total submitted, pending, in-progress, and resolved counts plus recent complaints and quick tracking.
+- Complaint submission form across 10 campus categories with priority selection, location, optional confidentiality toggle, and validated multi-file uploads (up to 3 files, 5 MB each).
+- Unique complaint reference number generation (`CMP-YYYY-XXXX`).
+- Tracking page with visual workflow stepper, timestamped status history timeline, resolution details, public comments, attachments, print view, and **Reopen Complaint** workflow.
+- Searchable, filterable, paginated complaint history.
+
+### Staff Portal
+- Dashboard with workload KPIs and priority-sorted assigned queue.
+- Searchable and filterable assigned complaints list (category, status, priority, pagination, print list).
+- Complaint management view to update progress (`Assigned`, `In Progress`, `Resolved`), record required resolution notes, post public updates or internal-only notes, and download attachments while respecting student confidentiality requests.
+
+### Administrator Portal
+- Dashboard powered by live MySQL metrics (total, new, pending, resolved, rejected, average resolution time) and **5 Chart.js charts** (monthly trends, by status, by category, staff-wise allocation, and resolution performance).
+- All complaints management with search, multi-filter (category, status, priority, assigned staff / unassigned), pagination, staff assignment/reassignment, full 7-state status updates, and resolution/rejection notes.
+- User management to create student/staff/admin accounts, reset passwords, filter users, and activate/deactivate accounts.
+- Category management (add, edit, toggle active, delete unused categories, configure SLA hours).
+- Reports & Export page with date/category/status/staff filters, UTF-8 CSV download (with formula-injection neutralization), and print-friendly layout.
+
+### Cross-Cutting Features
+- In-app notification center (`notifications.php`) with navbar unread badge dropdown, mark-read, mark-all-read, and delete controls.
+- Authorized attachment download endpoint (`download.php`) enforcing ownership/role checks and preventing path traversal.
+- Responsive college administration UI built with Bootstrap 5.
 
 ## 5. System Architecture
 
@@ -342,3 +369,29 @@ php "d:\PROJECTS\complaint_portal\database\seed_passwords.php"
 - Externalized secrets loaded from environment variables or `complaint_portal.env` outside web root
 - CSV formula-injection neutralization on report exports
 - Security HTTP headers (`CSP`, `X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy`)
+
+## 16. Screenshots
+
+*Screenshots have not been added yet.* To include screenshots without exposing real user data, capture them from a demo session and place them in `assets/images/screenshots/`, then link them here:
+
+- Landing Page & Live Transparency Stats *(pending)*
+- Student Dashboard & Complaint Tracking Timeline *(pending)*
+- Staff Assigned Queue & Resolution View *(pending)*
+- Admin Analytics Dashboard (Chart.js) *(pending)*
+- Reports & CSV Export View *(pending)*
+
+## 17. Future Enhancements
+
+- Automated email and SMS alerts on status transitions and SLA breaches.
+- Automated SLA escalation rules to alert senior administrators when tickets pass target hours.
+- Multi-institution / multi-campus tenancy support.
+- Student satisfaction ratings and feedback survey after resolution.
+- Two-factor authentication (2FA) and SSO/college email OAuth login.
+- REST API endpoints and mobile app client.
+- Direct PDF export generation in addition to CSV and print-friendly views.
+
+## 18. Author Information
+
+- **Repository:** [https://github.com/Bala7008/COMPLAINT-MANAGEMENT-PORTAL](https://github.com/Bala7008/COMPLAINT-MANAGEMENT-PORTAL)
+- **Maintainer:** Bala7008 *(update name, college/department, and contact details as needed)*
+
