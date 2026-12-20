@@ -1,0 +1,78 @@
+# ============================================================================
+# Environment, Secrets & Credentials
+# ============================================================================
+.env
+.env.*
+!.env.example
+*.env
+*.pem
+*.key
+*.crt
+*.pfx
+*.p12
+secrets.*
+credentials.*
+config/local.php
+config/secrets.php
+
+# ============================================================================
+# Uploaded Confidential User Documents (keep directory security guards)
+# ============================================================================
+uploads/*
+!uploads/.htaccess
+!uploads/index.php
+
+# ============================================================================
+# PHP / Composer / Local Server & Logs
+# ============================================================================
+vendor/
+composer.phar
+*.log
+error_log
+php_error.log
+.phpunit.result.cache
+logs/
+cache/
+tmp/
+temp/
+
+# ============================================================================
+# Node / Python / Build & Cache Artifacts
+# ============================================================================
+node_modules/
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+dist/
+build/
+.cache/
+
+# ============================================================================
+# Private Database Backups & Local Data
+# ============================================================================
+*.sqlite
+*.sqlite3
+*.db
+backups/
+dumps/
+complaint_portal_mysql/
+
+# ============================================================================
+# Temporary, OS & Editor Files
+# ============================================================================
+*.tmp
+*.temp
+*.bak
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.sublime-workspace
+*.sublime-project
